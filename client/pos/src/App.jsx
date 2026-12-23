@@ -77,13 +77,13 @@ export default function App() {
 
   let content;
   if (page === 'transactions') {
-    content = <Transactions transactions={transactions} token={token} api={api} onLoad={loadTransactions} onError={setError} />;
+    content = <Transactions transactions={transactions} onLoad={loadTransactions} onError={setError} />;
   } else if (page === 'reports') {
     content = <Reports report={report} onRefresh={loadReport} />;
   } else if (page === 'admin') {
     content = <Admin token={token} api={api} onError={setError} onNotice={setNotice} />;
   } else {
-    content = <Dashboard user={user} items={items} setItems={setItems} token={token} search={search} setSearch={setSearch} cart={cart} setCart={setCart} loading={loading} setLoading={setLoading} error={error} notice={notice} onError={setError} onNotice={setNotice} api={api} setPage={setPage} />;
+    content = <Dashboard user={user} items={items} setItems={setItems} token={token} search={search} setSearch={setSearch} cart={cart} setCart={setCart} loading={loading} setLoading={setLoading} error={error} notice={notice} onError={setError} onNotice={setNotice} api={api} />;
   }
 
   const navigate = (next) => {

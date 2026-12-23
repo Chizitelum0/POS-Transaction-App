@@ -3,10 +3,11 @@ import CartPanel from '../components/CartPanel';
 import ProductGrid from '../components/ProductGrid';
 import Modal from '../components/Modal';
 import { formatNGN } from '../utils/currency';
+import { printReceipt } from '../utils/receipt';
 
 export default function Dashboard({
   user, items, setItems, token, search, setSearch, cart, setCart,
-  loading, setLoading, error, notice, onError, onNotice, api, setPage
+  loading, setLoading, error, notice, onError, onNotice, api
 }) {
   const [showAdd, setShowAdd] = useState(false);
   const [name, setName] = useState('');
@@ -61,7 +62,7 @@ export default function Dashboard({
       });
       const transaction = data.transaction || {};
       const receipt = {
-        receiptNumber: transaction._id || data.transactionId || `POS-${Date.now()}`,
+        receiptNumber: transaction._id || data.transactionId || `POS-${globalThis.crypto?.randomUUID?.() || 'RECEIPT'}`,
         cashierName: user.username, items: receiptItems, totalAmount: total,
         timestamp: transaction.timestamp || new Date().toISOString(),
       };
@@ -69,7 +70,6 @@ export default function Dashboard({
       setItems(await api.getItems(token));
       onNotice('Transaction completed successfully.');
       if (receiptWindow) {
-        const { printReceipt } = await import('../utils/receipt');
         printReceipt(receipt, receiptWindow);
       }
     } catch (err) {

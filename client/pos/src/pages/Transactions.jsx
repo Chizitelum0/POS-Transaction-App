@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import Modal from '../components/Modal';
 import { formatNGN } from '../utils/currency';
 import { printReceipt } from '../utils/receipt';
 
-export default function Transactions({ transactions, token, api, onLoad, onError }) {
+export default function Transactions({ transactions, onLoad, onError }) {
   const [search, setSearch] = useState('');
   const filtered = transactions.filter((tx) => `${tx._id || ''} ${tx.cashierName || ''}`.toLowerCase().includes(search.toLowerCase()));
 

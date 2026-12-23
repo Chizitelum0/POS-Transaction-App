@@ -10,7 +10,7 @@ export default function CartPanel({ cart, total, loading, onQuantity, onClear, o
         ) : cart.map((item) => (
           <div className="cart-item" key={item.name}>
             <div><strong>{item.name}</strong><small>{formatNGN(item.price)} each</small></div>
-            <div className="qty"><button onClick={() => onQuantity(item.name, -1)} aria-label={`Decrease ${item.name}`}>−</button><span>{item.quantity}</span><button onClick={() => onQuantity(item.name, 1)} aria-label={`Increase ${item.name}`}>+</button></div>
+            <div className="qty"><button type="button" onClick={() => onQuantity(item.name, -1)} aria-label={`Decrease ${item.name} quantity`}>−</button><span aria-label={`Quantity ${item.quantity}`}>{item.quantity}</span><button type="button" onClick={() => onQuantity(item.name, 1)} aria-label={`Increase ${item.name} quantity`}>+</button></div>
             <strong className="line-total">{formatNGN(item.price * item.quantity)}</strong>
           </div>
         ))}

@@ -46,7 +46,7 @@ POS-Transaction-App/
 │       │   └── main.jsx
 │       ├── package.json
 │       └── vite.config.js
-├── pos-app/
+├── pos-backend/
 │   ├── models/
 │   │   ├── Item.js
 │   │   ├── Transaction.js
@@ -56,7 +56,7 @@ POS-Transaction-App/
 └── z_Docs/
 ```
 
-The React application currently has most of its interface and client-side logic in `client/pos/src/App.jsx`. The backend API and startup logic are in `pos-app/server.js`.
+The React application currently has most of its interface and client-side logic in `client/pos/src/App.jsx`. The backend API and startup logic are in `pos-backend/server.js`.
 
 ## Getting Started
 
@@ -78,11 +78,11 @@ cd POS-Transaction-App
 Install backend dependencies:
 
 ```bash
-cd pos-app
+cd pos-backend
 npm install
 ```
 
-Create a `.env` file inside `pos-app/`:
+Create a `.env` file inside `pos-backend/`:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
@@ -147,11 +147,7 @@ Protected routes require a bearer token issued at login.
 
 ## Roadmap
 
-- Refactor the large React entry component into maintainable feature modules.
-- Improve API validation, error handling, and automated test coverage.
-- Strengthen transaction consistency using database transactions.
-- Improve deployment configuration and operational security.
-- Evaluate a future migration from MongoDB to PostgreSQL.
+The current prioritized implementation backlog is documented in [IMPROVEMENTS.md](./IMPROVEMENTS.md).
 
 ## Project Purpose
 

@@ -1,7 +1,7 @@
 import { formatNGN } from './currency';
 
-export function printReceipt(receipt) {
-  const receiptWindow = window.open('', '_blank', 'width=400,height=700');
+export function printReceipt(receipt, suppliedWindow = null) {
+  const receiptWindow = suppliedWindow || window.open('', '_blank', 'width=400,height=700');
 
   if (!receiptWindow) {
     throw new Error('Allow pop-ups in your browser to print receipts.');

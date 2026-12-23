@@ -8,11 +8,12 @@ export default function Layout({ user, page, setPage, onLogout, children }) {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <aside className="sidebar">
         <div className="brand"><span>POS</span><div><strong>Point of Sale</strong><small>Transaction workspace</small></div></div>
         <nav>
           {links.map(([id, label]) => (
-            <button key={id} className={page === id ? 'nav-item active' : 'nav-item'} onClick={() => setPage(id)}>
+            <button key={id} className={page === id ? 'nav-item active' : 'nav-item'} onClick={() => setPage(id)} aria-current={page === id ? 'page' : undefined}>
               <span className="nav-dot" />{label}
             </button>
           ))}
@@ -23,7 +24,7 @@ export default function Layout({ user, page, setPage, onLogout, children }) {
         </div>
       </aside>
 
-      <main className="main-content">
+      <main className="main-content" id="main-content">
         <header className="topbar">
           <div><p className="eyebrow">Business workspace</p><h1>{links.find(([id]) => id === page)?.[1] || 'Point of Sale'}</h1></div>
           <div className="topbar-user"><span className="status-dot" /> Online <span className="role-pill">{user.role}</span></div>
